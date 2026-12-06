@@ -1,0 +1,888 @@
+<!-- Päivänäkymä — OpintoHubi -->
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Päivänäkymä — OpintoHubi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#2D3336',
+            'on-primary': '#FFFFFF',
+            'secondary': '#445259',
+            'on-secondary': '#FFFFFF',
+            'accent': '#611427',
+            'on-accent': '#FFFFFF',
+            'background': '#958976',
+            'on-background': '#1D2326',
+            'surface': '#DDDCC5',
+            'on-surface': '#1D2326',
+            'text': '#1D2326',
+            'text-muted': '#445259',
+            'border': '#6A6A61',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            '2xl': '32px',
+          },
+          fontFamily: {
+            'headline': ['"Roboto"', 'sans-serif'],
+            'title': ['"Roboto"', 'sans-serif'],
+            'body': ['"Roboto"', 'sans-serif'],
+            'label': ['"Roboto"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['24px', {lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700'}],
+            'headline-md': ['20px', {lineHeight: '28px', letterSpacing: '0px', fontWeight: '500'}],
+            'title-md': ['16px', {lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500'}],
+            'title-sm': ['14px', {lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500'}],
+            'body-md': ['15px', {lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400'}],
+            'body-sm': ['13px', {lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400'}],
+            'label-lg': ['14px', {lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500'}],
+            'label-sm': ['12px', {lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500'}],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-background flex flex-col justify-between pb-[84px]"
+    data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Yläpalkki (sama kaikissa päänäkymissä) -->
+    <div>
+      <header
+        class="sticky top-0 z-20 bg-surface border-b border-border px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <div class="w-[36px] h-[36px] rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-text-muted"
+              data-design-text-token="label-sm">CampusConnect</span>
+            <span class="font-headline text-headline-md text-text"
+              data-design-text-token="headline-md">OpintoHubi</span>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button"
+          aria-label="Lopeta sovelluksen käyttö"
+          onclick="document.getElementById(&#39;exit-dialog&#39;).classList.remove(&#39;hidden&#39;)"
+          class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full border border-border bg-surface text-text transition-colors duration-state-change ease-state-change hover:bg-background/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Pääsisältö -->
+      <main class="px-lg py-lg flex flex-col gap-lg">
+
+        <!-- Päivämääräotsikko ja selkeä tiivistelmä -->
+        <section class="bg-surface rounded-md border border-border p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-accent uppercase tracking-wide"
+                data-design-text-token="label-sm">Tänään</span>
+              <h1 class="font-headline text-headline-lg text-text tabular-nums" data-design-text-token="headline-lg">
+                Torstai 3.12.2026</h1>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <button type="button" aria-label="Edellinen päivä"
+                class="inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-border bg-surface text-text hover:bg-background/20 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" aria-label="Seuraava päivä"
+                class="inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-border bg-surface text-text hover:bg-background/20 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="font-body text-body-sm text-text-muted text-pretty" data-design-text-token="body-sm">
+            Päivän aikataulussa on 1 luento, 1 tentti ja 1 tehtävän määräaika.
+          </p>
+        </section>
+
+        <!-- Päivän aikataulutapahtumat aikajärjestyksessä -->
+        <section aria-label="Päivän aikataulu" class="flex flex-col gap-md">
+          <div class="flex items-center justify-between px-xs">
+            <h2 class="font-title text-title-sm text-on-background" data-design-text-token="title-sm">Päivän ohjelma
+            </h2>
+            <span class="font-label text-label-sm text-on-background tabular-nums" data-design-text-token="label-sm">3
+              merkintää</span>
+          </div>
+
+          <!-- 1. Luento -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined"
+            class="bg-surface text-on-surface rounded-md border border-border p-lg flex flex-col gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <span
+                class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">school</span>
+                <span data-design-text-token="label-sm">Luento</span>
+              </span>
+              <span class="font-label text-label-sm text-text tabular-nums"
+                data-design-text-token="label-sm">09:15–11:00</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">Käyttöliittymäsuunnittelu
+              </h3>
+              <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Tila B304 • Digi- ja
+                ohjelmistotekniikka</p>
+            </div>
+          </article>
+
+          <!-- 2. Tentti -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="bg-surface text-on-surface rounded-md border border-accent p-lg flex flex-col gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <span
+                class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">quiz</span>
+                <span data-design-text-token="label-sm">Tentti</span>
+              </span>
+              <span class="font-label text-label-sm text-text tabular-nums"
+                data-design-text-token="label-sm">13:00–15:00</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">Tietokantojen perusteet —
+                Osatentti</h3>
+              <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Exam-tila A102 •
+                Ohjelmistokehitys</p>
+            </div>
+          </article>
+
+          <!-- 3. Tehtävän määräaika -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined"
+            class="bg-surface text-on-surface rounded-md border border-border p-lg flex flex-col gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <span
+                class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-border text-on-primary font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">assignment</span>
+                <span data-design-text-token="label-sm">Määräaika</span>
+              </span>
+              <span class="font-label text-label-sm text-text tabular-nums" data-design-text-token="label-sm">klo
+                23:59</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">Prototyypin palautus</h3>
+              <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Moodle •
+                Käyttöliittymäsuunnittelu</p>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Tuttu alareunan navigointipalkki -->
+    <nav aria-label="Päänavigointi"
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-surface border-t border-border px-md py-xs grid grid-cols-3 gap-xs">
+      <a href="Paivanakyma.html" aria-current="page"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded bg-primary text-on-primary px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;"
+          aria-hidden="true">today</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Päivä</span>
+      </a>
+
+      <a href="../viikkonakyma/Viikkonakyma.html"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded text-text-muted hover:bg-background/20 px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">date_range</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Viikko</span>
+      </a>
+
+      <a href="../tapahtuman-lisays/TapahtumanLisays.html"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded text-text-muted hover:bg-background/20 px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_circle</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Lisää</span>
+      </a>
+    </nav>
+
+    <!-- Sovelluksen sulkemisen vahvistusdialogi -->
+    <div id="exit-dialog" role="dialog" aria-modal="true" aria-labelledby="exit-title"
+      class="hidden fixed inset-0 z-30 bg-primary/60 flex items-center justify-center p-lg">
+      <div class="w-full max-w-[340px] bg-surface rounded-md border border-border p-xl flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 id="exit-title" class="font-headline text-headline-md text-text" data-design-text-token="headline-md">
+            Suljetaanko OpintoHubi?</h2>
+          <p class="font-body text-body-sm text-text-muted text-pretty" data-design-text-token="body-sm">Voit palata
+            aikatauluusi milloin tahansa CampusConnectin etusivulta.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-md">
+          <button type="button" onclick="document.getElementById(&#39;exit-dialog&#39;).classList.add(&#39;hidden&#39;)"
+            class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text font-label text-label-lg hover:bg-background/20">
+            <span data-design-text-token="label-lg">Jatka</span>
+          </button>
+          <button type="button" onclick="document.getElementById(&#39;exit-dialog&#39;).classList.add(&#39;hidden&#39;)"
+            class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary">
+            <span data-design-text-token="label-lg">Sulje</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+</body>
+
+</html>
+
+<!-- Viikkonäkymä — OpintoHubi -->
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viikkonäkymä — OpintoHubi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#2D3336',
+            'on-primary': '#FFFFFF',
+            'secondary': '#445259',
+            'on-secondary': '#FFFFFF',
+            'accent': '#611427',
+            'on-accent': '#FFFFFF',
+            'background': '#958976',
+            'on-background': '#1D2326',
+            'surface': '#DDDCC5',
+            'on-surface': '#1D2326',
+            'text': '#1D2326',
+            'text-muted': '#445259',
+            'border': '#6A6A61',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            '2xl': '32px',
+          },
+          fontFamily: {
+            'headline': ['"Roboto"', 'sans-serif'],
+            'title': ['"Roboto"', 'sans-serif'],
+            'body': ['"Roboto"', 'sans-serif'],
+            'label': ['"Roboto"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['24px', {lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700'}],
+            'headline-md': ['20px', {lineHeight: '28px', letterSpacing: '0px', fontWeight: '500'}],
+            'title-md': ['16px', {lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500'}],
+            'title-sm': ['14px', {lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500'}],
+            'body-md': ['15px', {lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400'}],
+            'body-sm': ['13px', {lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400'}],
+            'label-lg': ['14px', {lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500'}],
+            'label-sm': ['12px', {lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500'}],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-background flex flex-col justify-between pb-[84px]"
+    data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Yläpalkki (sama kaikissa päänäkymissä) -->
+    <div>
+      <header
+        class="sticky top-0 z-20 bg-surface border-b border-border px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <div class="w-[36px] h-[36px] rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-text-muted"
+              data-design-text-token="label-sm">CampusConnect</span>
+            <span class="font-headline text-headline-md text-text"
+              data-design-text-token="headline-md">OpintoHubi</span>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button"
+          aria-label="Lopeta sovelluksen käyttö"
+          onclick="document.getElementById(&#39;exit-dialog&#39;).classList.remove(&#39;hidden&#39;)"
+          class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full border border-border bg-surface text-text transition-colors duration-state-change ease-state-change hover:bg-background/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Pääsisältö -->
+      <main class="px-lg py-lg flex flex-col gap-lg">
+
+        <!-- Viikko-otsikko ja 7 päivän nauha -->
+        <section class="bg-surface rounded-md border border-border p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-text-muted tabular-nums"
+                data-design-text-token="label-sm">30.11.–6.12.2026</span>
+              <h1 class="font-headline text-headline-lg text-text tabular-nums" data-design-text-token="headline-lg">
+                Viikko 49</h1>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <button type="button" aria-label="Edellinen viikko"
+                class="inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-border bg-surface text-text hover:bg-background/20 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" aria-label="Seuraava viikko"
+                class="inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-border bg-surface text-text hover:bg-background/20 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Viikonpäivävalitsin -->
+          <div class="grid grid-cols-7 gap-xs text-center" aria-label="Viikon päivät">
+            <a href="#ma" class="flex flex-col items-center py-xs rounded hover:bg-background/20 text-text">
+              <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">Ma</span>
+              <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">30</span>
+            </a>
+            <a href="#ti" class="flex flex-col items-center py-xs rounded hover:bg-background/20 text-text">
+              <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">Ti</span>
+              <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">1</span>
+            </a>
+            <a href="#ke" class="flex flex-col items-center py-xs rounded hover:bg-background/20 text-text">
+              <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">Ke</span>
+              <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">2</span>
+            </a>
+            <a href="../paivanakyma/Paivanakyma.html"
+              class="flex flex-col items-center py-xs rounded bg-accent text-on-accent">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">To</span>
+              <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">3</span>
+            </a>
+            <a href="#pe" class="flex flex-col items-center py-xs rounded hover:bg-background/20 text-text">
+              <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">Pe</span>
+              <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">4</span>
+            </a>
+            <span class="flex flex-col items-center py-xs rounded text-text-muted">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">La</span>
+              <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">5</span>
+            </span>
+            <span class="flex flex-col items-center py-xs rounded text-text-muted">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Su</span>
+              <span class="font-title text-title-sm tabular-nums" data-design-text-token="title-sm">6</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- Viikon tapahtumat päivittäin ryhmiteltynä -->
+        <section aria-label="Viikon tapahtumat" class="flex flex-col gap-md">
+
+          <!-- Maanantai -->
+          <div id="ma" class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-sm text-on-background px-xs tabular-nums"
+              data-design-text-token="title-sm">Ma 30.11.</h2>
+            <article class="bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm"
+                    data-design-text-token="label-sm">Luento</span>
+                  <span class="font-label text-label-sm text-text tabular-nums"
+                    data-design-text-token="label-sm">08:30–10:15</span>
+                </div>
+                <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">Web-kehityksen
+                  perusteet</h3>
+                <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Tila C201</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tiistai -->
+          <div id="ti" class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-sm text-on-background px-xs tabular-nums"
+              data-design-text-token="title-sm">Ti 1.12.</h2>
+            <article class="bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-border text-on-primary font-label text-label-sm"
+                    data-design-text-token="label-sm">Määräaika</span>
+                  <span class="font-label text-label-sm text-text tabular-nums" data-design-text-token="label-sm">klo
+                    23:59</span>
+                </div>
+                <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">SQL-harjoitustyö 3</h3>
+                <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Moodle • Tietokantojen
+                  perusteet</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Keskiviikko -->
+          <div id="ke" class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-sm text-on-background px-xs tabular-nums"
+              data-design-text-token="title-sm">Ke 2.12.</h2>
+            <article class="bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm"
+                    data-design-text-token="label-sm">Luento</span>
+                  <span class="font-label text-label-sm text-text tabular-nums"
+                    data-design-text-token="label-sm">12:15–14:00</span>
+                </div>
+                <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">Projektinhallinta</h3>
+                <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Etäluento • Zoom</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Torstai (Tänään - klikattava siirtymä Päivänäkymään) -->
+          <div id="to" class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between px-xs">
+              <h2 class="font-title text-title-sm text-on-background tabular-nums" data-design-text-token="title-sm">To
+                3.12. — Tänään</h2>
+              <a href="../paivanakyma/Paivanakyma.html"
+                class="font-label text-label-sm bg-surface text-text px-sm py-xs rounded border border-border hover:bg-background/20"
+                data-design-text-token="label-sm">Avaa päivä</a>
+            </div>
+            <a href="../paivanakyma/Paivanakyma.html" data-component-id="card-interactive" data-component-type="card"
+              data-component-variant="interactive"
+              class="bg-surface text-on-surface rounded-md border border-accent p-md flex flex-col gap-sm hover:bg-surface transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-text tabular-nums"
+                  data-design-text-token="label-sm">09:15–11:00 • Luento</span>
+                <span class="font-title text-title-sm text-text"
+                  data-design-text-token="title-sm">Käyttöliittymäsuunnittelu</span>
+              </div>
+              <div class="border-t border-border pt-xs flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-text tabular-nums"
+                  data-design-text-token="label-sm">13:00–15:00 • Tentti</span>
+                <span class="font-title text-title-sm text-text" data-design-text-token="title-sm">Tietokantojen
+                  perusteet</span>
+              </div>
+              <div class="border-t border-border pt-xs flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-text tabular-nums" data-design-text-token="label-sm">klo
+                  23:59 • Määräaika</span>
+                <span class="font-title text-title-sm text-text" data-design-text-token="title-sm">Prototyypin
+                  palautus</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Perjantai -->
+          <div id="pe" class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-sm text-on-background px-xs tabular-nums"
+              data-design-text-token="title-sm">Pe 4.12.</h2>
+            <article class="bg-surface rounded-md border border-border p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="px-sm py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm"
+                  data-design-text-token="label-sm">Luento</span>
+                <span class="font-label text-label-sm text-text tabular-nums"
+                  data-design-text-token="label-sm">10:00–11:45</span>
+              </div>
+              <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">Käyttöliittymäsuunnittelu
+                — Työpaja</h3>
+              <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Tila B304</p>
+            </article>
+            <article class="bg-surface rounded-md border border-border p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="px-sm py-xs rounded-full bg-border text-on-primary font-label text-label-sm"
+                  data-design-text-token="label-sm">Määräaika</span>
+                <span class="font-label text-label-sm text-text tabular-nums" data-design-text-token="label-sm">klo
+                  16:00</span>
+              </div>
+              <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">Viikkoraportti 4</h3>
+              <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Moodle • Projektinhallinta
+              </p>
+            </article>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Tuttu alareunan navigointipalkki -->
+    <nav aria-label="Päänavigointi"
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-surface border-t border-border px-md py-xs grid grid-cols-3 gap-xs">
+      <a href="../paivanakyma/Paivanakyma.html"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded text-text-muted hover:bg-background/20 px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Päivä</span>
+      </a>
+
+      <a href="Viikkonakyma.html" aria-current="page"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded bg-primary text-on-primary px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;"
+          aria-hidden="true">date_range</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Viikko</span>
+      </a>
+
+      <a href="../tapahtuman-lisays/TapahtumanLisays.html"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded text-text-muted hover:bg-background/20 px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_circle</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Lisää</span>
+      </a>
+    </nav>
+
+    <!-- Sovelluksen sulkemisen vahvistusdialogi -->
+    <div id="exit-dialog" role="dialog" aria-modal="true" aria-labelledby="exit-title"
+      class="hidden fixed inset-0 z-30 bg-primary/60 flex items-center justify-center p-lg">
+      <div class="w-full max-w-[340px] bg-surface rounded-md border border-border p-xl flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 id="exit-title" class="font-headline text-headline-md text-text" data-design-text-token="headline-md">
+            Suljetaanko OpintoHubi?</h2>
+          <p class="font-body text-body-sm text-text-muted text-pretty" data-design-text-token="body-sm">Voit palata
+            aikatauluusi milloin tahansa CampusConnectin etusivulta.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-md">
+          <button type="button" onclick="document.getElementById(&#39;exit-dialog&#39;).classList.add(&#39;hidden&#39;)"
+            class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text font-label text-label-lg hover:bg-background/20">
+            <span data-design-text-token="label-lg">Jatka</span>
+          </button>
+          <button type="button" onclick="document.getElementById(&#39;exit-dialog&#39;).classList.add(&#39;hidden&#39;)"
+            class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary">
+            <span data-design-text-token="label-lg">Sulje</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+</body>
+
+</html>
+
+<!-- Tapahtuman lisäys — OpintoHubi -->
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lisää tapahtuma — OpintoHubi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#2D3336',
+            'on-primary': '#FFFFFF',
+            'secondary': '#445259',
+            'on-secondary': '#FFFFFF',
+            'accent': '#611427',
+            'on-accent': '#FFFFFF',
+            'background': '#958976',
+            'on-background': '#1D2326',
+            'surface': '#DDDCC5',
+            'on-surface': '#1D2326',
+            'text': '#1D2326',
+            'text-muted': '#445259',
+            'border': '#6A6A61',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            '2xl': '32px',
+          },
+          fontFamily: {
+            'headline': ['"Roboto"', 'sans-serif'],
+            'title': ['"Roboto"', 'sans-serif'],
+            'body': ['"Roboto"', 'sans-serif'],
+            'label': ['"Roboto"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['24px', {lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700'}],
+            'headline-md': ['20px', {lineHeight: '28px', letterSpacing: '0px', fontWeight: '500'}],
+            'title-md': ['16px', {lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500'}],
+            'title-sm': ['14px', {lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500'}],
+            'body-md': ['15px', {lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400'}],
+            'body-sm': ['13px', {lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400'}],
+            'label-lg': ['14px', {lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500'}],
+            'label-sm': ['12px', {lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500'}],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-background flex flex-col"
+    data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Kontekstuaalinen lomakeyläpalkki (tuttu paluunuoli) -->
+    <header
+      class="sticky top-0 z-20 bg-surface border-b border-border px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <a href="../paivanakyma/Paivanakyma.html" aria-label="Takaisin päivänäkymään"
+          class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full border border-border bg-surface text-text hover:bg-background/20 transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">OpintoHubi</span>
+          <h1 class="font-headline text-headline-md text-text" data-design-text-token="headline-md">Lisää tapahtuma</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Keskitetty lomakesisältö -->
+    <main class="px-lg py-lg flex-1 flex flex-col gap-lg">
+      <form class="bg-surface rounded-md border border-border p-lg flex flex-col gap-lg"
+        onsubmit="event.preventDefault(); window.location.href=&#39;../paivanakyma/Paivanakyma.html&#39;;">
+
+        <!-- Tapahtuman tyyppi -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-title text-title-sm text-text" data-design-text-token="title-sm">Tapahtuman tyyppi</span>
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="Tapahtumatyyppi"
+              class="grid grid-cols-3 p-xs rounded-md bg-background/20 border border-border gap-xs">
+              <button type="button" role="tab" aria-selected="true"
+                class="inline-flex items-center justify-center gap-xs min-h-[40px] px-sm py-xs rounded bg-primary text-on-primary font-label text-label-lg">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+                <span data-design-text-token="label-lg">Luento</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false"
+                class="inline-flex items-center justify-center gap-xs min-h-[40px] px-sm py-xs rounded text-text-muted font-label text-label-lg hover:bg-background/15">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">assignment</span>
+                <span data-design-text-token="label-lg">Tehtävä</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false"
+                class="inline-flex items-center justify-center gap-xs min-h-[40px] px-sm py-xs rounded text-text-muted font-label text-label-lg hover:bg-background/15">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">quiz</span>
+                <span data-design-text-token="label-lg">Tentti</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Otsikko -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text"
+          class="flex flex-col gap-xs">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Tapahtuman nimi</span>
+          <input type="text" placeholder="Esim. Ohjelmistotuotannon luento"
+            class="w-full min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text placeholder:text-text-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <!-- Kurssi -->
+        <div class="flex flex-col gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Kurssi</span>
+            <select id="course-select"
+              onchange="document.getElementById(&#39;custom-course-wrap&#39;).classList.toggle(&#39;hidden&#39;, this.value !== &#39;muu&#39;)"
+              class="w-full min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="muu">Muu kurssi...</option>
+              <option value="kl" selected>Käyttöliittymäsuunnittelu</option>
+              <option value="tk">Tietokantojen perusteet</option>
+              <option value="web">Web-kehityksen perusteet</option>
+              <option value="proj">Projektinhallinta</option>
+            </select>
+          </label>
+          <label id="custom-course-wrap" class="hidden flex flex-col gap-xs">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Oman kurssin nimi</span>
+            <input type="text" placeholder="Esim. Ohjelmistotekniikan projekti"
+              class="w-full min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text placeholder:text-text-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+
+        <!-- Päivämäärä -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon"
+          class="flex flex-col gap-xs">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Päivämäärä</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true"
+              class="material-symbols-outlined text-[20px] text-text-muted absolute left-md pointer-events-none">calendar_today</span>
+            <input type="date" value="2026-12-03"
+              class="w-full min-h-[44px] pl-2xl pr-md py-sm rounded border border-border bg-surface text-text font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </label>
+
+        <!-- Kellonaika -->
+        <div class="grid grid-cols-1 gap-md">
+          <label class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Alkaa</span>
+            <input type="time" value="09:15"
+              class="w-full min-w-0 min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Päättyy</span>
+            <input type="time" value="11:00"
+              class="w-full min-w-0 min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+
+        <!-- Paikka tai palautuskanava -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Paikka tai
+            palautuskanava</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true"
+              class="material-symbols-outlined text-[20px] text-text-muted absolute left-md pointer-events-none">location_on</span>
+            <input type="text" placeholder="Esim. Tila B304 tai Moodle"
+              class="w-full min-h-[44px] pl-2xl pr-md py-sm rounded border border-border bg-surface text-text placeholder:text-text-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </label>
+
+        <!-- Muistutus -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Muistutus</span>
+          <select
+            class="w-full min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            <option>30 min ennen</option>
+            <option>1 tunti ennen</option>
+            <option>Päivää ennen</option>
+            <option>Ei muistutusta</option>
+          </select>
+        </label>
+
+        <!-- Toimintopainikkeet -->
+        <div class="grid grid-cols-2 gap-md pt-sm">
+          <a href="../paivanakyma/Paivanakyma.html" data-component-id="button-secondary" data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded border border-border bg-surface text-text font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-background/20">
+            <span data-design-text-token="label-lg">Peruuta</span>
+          </a>
+          <button type="submit" data-component-id="button-primary" data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary">
+            <span data-design-text-token="label-lg">Tallenna</span>
+          </button>
+        </div>
+
+      </form>
+    </main>
+
+  </div>
+
+
+</body>
+
+</html>
