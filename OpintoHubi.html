@@ -1,0 +1,1329 @@
+<!-- Päivänäkymä — OpintoHubi -->
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Päivänäkymä — OpintoHubi</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+  <div id="day" data-page-view="day"
+    class="min-h-[884px] max-w-[390px] mx-auto bg-background flex flex-col justify-between pb-[84px]"
+    data-stitch-vh="min-h-[884px]===min-h-screen">
+    <h1 id="app-page-heading" class="sr-only">OpintoHubi</h1>
+
+    <!-- Yläpalkki (sama kaikissa päänäkymissä) -->
+    <div>
+      <header
+        class="sticky top-0 z-20 bg-surface border-b border-border px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <img src="OpintoHubi_AI.png" alt="" aria-hidden="true"
+            class="w-[44px] h-[44px] rounded shrink-0">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-text-muted"
+              data-design-text-token="label-sm">CampusConnect</span>
+            <span class="font-headline text-headline-md text-text"
+              data-design-text-token="headline-md">OpintoHubi</span>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button"
+          aria-label="Lopeta sovelluksen käyttö"
+          onclick="this.closest('[data-page-view]').querySelector('.exit-dialog').classList.remove('hidden')"
+          class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full border border-border bg-surface text-text transition-colors duration-state-change ease-state-change hover:bg-background/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Pääsisältö -->
+      <div data-view-main role="main" class="px-lg py-lg flex flex-col gap-xl">
+
+        <!-- Päivämääräotsikko ja selkeä tiivistelmä -->
+        <section class="bg-surface rounded-md border border-border p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <span id="day-today-label"
+                class="font-label text-label-sm text-accent uppercase tracking-wide" hidden>Tänään</span>
+              <h2 id="day-date-heading" class="font-headline text-headline-lg text-text tabular-nums" data-design-text-token="headline-lg">
+                Torstai 3.12.2026</h2>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <button type="button" data-day-step="-1" aria-label="Edellinen päivä"
+                class="inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-border bg-surface text-text hover:bg-background/20 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" data-day-step="1" aria-label="Seuraava päivä"
+                class="inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-border bg-surface text-text hover:bg-background/20 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Päivän aikataulutapahtumat aikajärjestyksessä -->
+        <section id="day-schedule" aria-label="Päivän aikataulu" class="flex flex-col gap-md">
+          <div id="day-event-cards" class="flex flex-col gap-md">
+          <!-- 1. Luento -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined"
+            class="event-card bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md"
+            data-event-type="Luento" data-event-title="Käyttöliittymäsuunnittelu"
+            data-event-date="Torstai 3.12.2026" data-event-date-iso="2026-12-03"
+            data-event-time="09:15–11:00"
+            data-event-place="Tila B304" data-event-course="Digi- ja ohjelmistotekniikka">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-xs">
+                <span class="px-sm py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm"
+                  data-design-text-token="label-sm">Luento</span>
+                <span class="font-label text-label-sm text-text tabular-nums"
+                  data-design-text-token="label-sm">09:15–11:00</span>
+              </div>
+              <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">
+                Käyttöliittymäsuunnittelu</h3>
+              <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Tila B304 • Digi- ja
+                ohjelmistotekniikka</p>
+            </div>
+          </article>
+
+          <!-- 2. Tentti -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="event-card bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md"
+            data-event-type="Tentti" data-event-title="Tietokantojen perusteet — Osatentti"
+            data-event-date="Torstai 3.12.2026" data-event-date-iso="2026-12-03"
+            data-event-time="13:00–15:00"
+            data-event-place="Exam-tila A102" data-event-course="Ohjelmistokehitys">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-xs">
+                <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm"
+                  data-design-text-token="label-sm">Tentti</span>
+                <span class="font-label text-label-sm text-text tabular-nums"
+                  data-design-text-token="label-sm">13:00–15:00</span>
+              </div>
+              <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">
+                Tietokantojen perusteet — Osatentti</h3>
+              <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Exam-tila A102 •
+                Ohjelmistokehitys</p>
+            </div>
+          </article>
+
+          <!-- 3. Tehtävän määräaika -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined"
+            class="event-card bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md"
+            data-event-type="Määräaika" data-event-title="Prototyypin palautus"
+            data-event-date="Torstai 3.12.2026" data-event-date-iso="2026-12-03"
+            data-event-time="klo 23:59"
+            data-event-place="Moodle" data-event-course="Käyttöliittymäsuunnittelu">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-xs">
+                <span class="px-sm py-xs rounded-full bg-border text-on-primary font-label text-label-sm"
+                  data-design-text-token="label-sm">Määräaika</span>
+                <span class="font-label text-label-sm text-text tabular-nums" data-design-text-token="label-sm">klo
+                  23:59</span>
+              </div>
+              <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">Prototyypin palautus</h3>
+              <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Moodle •
+                Käyttöliittymäsuunnittelu</p>
+            </div>
+          </article>
+          </div>
+          <p id="day-empty-state" class="font-body text-body-sm text-text-muted" hidden>
+            Tälle päivälle ei ole tapahtumia.
+          </p>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Tuttu alareunan navigointipalkki -->
+    <nav aria-label="Päänavigointi"
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-surface border-t border-border px-md py-xs grid grid-cols-3 gap-xs">
+      <a href="#day" aria-current="page"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded bg-primary text-on-primary px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;"
+          aria-hidden="true">today</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Päivä</span>
+      </a>
+
+      <a href="#week"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded text-text-muted hover:bg-background/20 px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">date_range</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Viikko</span>
+      </a>
+
+      <a href="#add"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded text-text-muted hover:bg-background/20 px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_circle</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Lisää</span>
+      </a>
+    </nav>
+
+    <!-- Sovelluksen sulkemisen vahvistusdialogi -->
+    <div id="day-exit-dialog" class="exit-dialog hidden fixed inset-0 z-30 bg-primary/60 flex items-center justify-center p-lg"
+      role="dialog" aria-modal="true" aria-labelledby="day-exit-title">
+      <div class="w-full max-w-[340px] bg-surface rounded-md border border-border p-xl flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 id="day-exit-title" class="font-headline text-headline-md text-text" data-design-text-token="headline-md">
+            Suljetaanko OpintoHubi?</h2>
+          <p class="font-body text-body-sm text-text-muted text-pretty" data-design-text-token="body-sm">Voit palata
+            aikatauluusi milloin tahansa CampusConnectin etusivulta.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-md">
+          <button type="button" onclick="this.closest('.exit-dialog').classList.add('hidden')"
+            class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text font-label text-label-lg hover:bg-background/20">
+            <span data-design-text-token="label-lg">Jatka</span>
+          </button>
+          <button type="button" onclick="this.closest('.exit-dialog').classList.add('hidden')"
+            class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary">
+            <span data-design-text-token="label-lg">Sulje</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="week" data-page-view="week" hidden
+    class="min-h-[884px] max-w-[390px] mx-auto bg-background flex flex-col justify-between pb-[84px]"
+    data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Yläpalkki (sama kaikissa päänäkymissä) -->
+    <div>
+      <header
+        class="sticky top-0 z-20 bg-surface border-b border-border px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <img src="OpintoHubi_AI.png" alt="" aria-hidden="true"
+            class="w-[44px] h-[44px] rounded shrink-0">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-text-muted"
+              data-design-text-token="label-sm">CampusConnect</span>
+            <span class="font-headline text-headline-md text-text"
+              data-design-text-token="headline-md">OpintoHubi</span>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button"
+          aria-label="Lopeta sovelluksen käyttö"
+          onclick="this.closest('[data-page-view]').querySelector('.exit-dialog').classList.remove('hidden')"
+          class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full border border-border bg-surface text-text transition-colors duration-state-change ease-state-change hover:bg-background/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Pääsisältö -->
+      <div data-view-main class="px-lg py-lg flex flex-col gap-lg">
+
+        <!-- Viikko-otsikko ja 7 päivän nauha -->
+        <section class="bg-surface rounded-md border border-border p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <span id="week-date-range" class="font-label text-label-sm text-text-muted tabular-nums"
+                data-design-text-token="label-sm">30.11.–6.12.2026</span>
+              <h2 id="week-number" class="font-headline text-headline-lg text-text tabular-nums" data-design-text-token="headline-lg">
+                Viikko 49</h2>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <button type="button" data-week-step="-1" aria-label="Edellinen viikko"
+                class="inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-border bg-surface text-text hover:bg-background/20 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" data-week-step="1" aria-label="Seuraava viikko"
+                class="inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-border bg-surface text-text hover:bg-background/20 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Viikonpäivävalitsin -->
+          <div id="week-day-picker" role="group" aria-label="Viikon päivät"
+            class="grid grid-cols-7 gap-xs text-center">
+            <button type="button" data-weekday-index="0" aria-pressed="false"
+              class="week-day-button flex flex-col items-center py-xs rounded hover:bg-background/20 text-text">
+              <span class="font-label text-label-sm text-text-muted" data-weekday-name>Ma</span>
+              <span class="font-title text-title-sm tabular-nums" data-weekday-date>30</span>
+            </button>
+            <button type="button" data-weekday-index="1" aria-pressed="false"
+              class="week-day-button flex flex-col items-center py-xs rounded hover:bg-background/20 text-text">
+              <span class="font-label text-label-sm text-text-muted" data-weekday-name>Ti</span>
+              <span class="font-title text-title-sm tabular-nums" data-weekday-date>1</span>
+            </button>
+            <button type="button" data-weekday-index="2" aria-pressed="false"
+              class="week-day-button flex flex-col items-center py-xs rounded hover:bg-background/20 text-text">
+              <span class="font-label text-label-sm text-text-muted" data-weekday-name>Ke</span>
+              <span class="font-title text-title-sm tabular-nums" data-weekday-date>2</span>
+            </button>
+            <button type="button" data-weekday-index="3" aria-pressed="true"
+              class="week-day-button flex flex-col items-center py-xs rounded text-text">
+              <span class="font-label text-label-sm" data-weekday-name>To</span>
+              <span class="font-title text-title-sm tabular-nums" data-weekday-date>3</span>
+            </button>
+            <button type="button" data-weekday-index="4" aria-pressed="false"
+              class="week-day-button flex flex-col items-center py-xs rounded hover:bg-background/20 text-text">
+              <span class="font-label text-label-sm text-text-muted" data-weekday-name>Pe</span>
+              <span class="font-title text-title-sm tabular-nums" data-weekday-date>4</span>
+            </button>
+            <button type="button" data-weekday-index="5" aria-pressed="false"
+              class="week-day-button flex flex-col items-center py-xs rounded text-text-muted">
+              <span class="font-label text-label-sm" data-weekday-name>La</span>
+              <span class="font-title text-title-sm tabular-nums" data-weekday-date>5</span>
+            </button>
+            <button type="button" data-weekday-index="6" aria-pressed="false"
+              class="week-day-button flex flex-col items-center py-xs rounded text-text-muted">
+              <span class="font-label text-label-sm" data-weekday-name>Su</span>
+              <span class="font-title text-title-sm tabular-nums" data-weekday-date>6</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Viikon tapahtumat päivittäin ryhmiteltynä -->
+        <section id="week-events-list" aria-label="Viikon tapahtumat" class="flex flex-col gap-md">
+
+          <!-- Maanantai -->
+          <div id="ma" class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-sm text-on-background px-xs tabular-nums"
+              data-design-text-token="title-sm">Ma 30.11.</h2>
+            <article class="event-card bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md"
+              data-event-type="Luento" data-event-title="Web-kehityksen perusteet"
+              data-event-date="Maanantai 30.11.2026" data-event-date-iso="2026-11-30"
+              data-event-time="08:30–10:15"
+              data-event-place="Tila C201" data-event-course="Web-kehityksen perusteet">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm"
+                    data-design-text-token="label-sm">Luento</span>
+                  <span class="font-label text-label-sm text-text tabular-nums"
+                    data-design-text-token="label-sm">08:30–10:15</span>
+                </div>
+                <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">Web-kehityksen
+                  perusteet</h3>
+                <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Web-kehityksen perusteet</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tiistai -->
+          <div id="ti" class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-sm text-on-background px-xs tabular-nums"
+              data-design-text-token="title-sm">Ti 1.12.</h2>
+            <article class="event-card bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md"
+              data-event-type="Määräaika" data-event-title="SQL-harjoitustyö 3"
+              data-event-date="Tiistai 1.12.2026" data-event-date-iso="2026-12-01"
+              data-event-time="klo 23:59"
+              data-event-place="Moodle" data-event-course="Tietokantojen perusteet">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-border text-on-primary font-label text-label-sm"
+                    data-design-text-token="label-sm">Määräaika</span>
+                  <span class="font-label text-label-sm text-text tabular-nums" data-design-text-token="label-sm">klo
+                    23:59</span>
+                </div>
+                <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">SQL-harjoitustyö 3</h3>
+                <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Tietokantojen perusteet</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Keskiviikko -->
+          <div id="ke" class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-sm text-on-background px-xs tabular-nums"
+              data-design-text-token="title-sm">Ke 2.12.</h2>
+            <article class="event-card bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md"
+              data-event-type="Luento" data-event-title="Projektinhallinta"
+              data-event-date="Keskiviikko 2.12.2026" data-event-date-iso="2026-12-02"
+              data-event-time="12:15–14:00"
+              data-event-place="Etäluento • Zoom" data-event-course="Projektinhallinta">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm"
+                    data-design-text-token="label-sm">Luento</span>
+                  <span class="font-label text-label-sm text-text tabular-nums"
+                    data-design-text-token="label-sm">12:15–14:00</span>
+                </div>
+                <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">Projektinhallinta</h3>
+                <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Projektinhallinta</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Torstai -->
+          <div id="to" class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between px-xs">
+              <h2 class="font-title text-title-sm text-on-background tabular-nums" data-design-text-token="title-sm">To
+                3.12.</h2>
+            </div>
+            <article class="event-card bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md"
+              data-event-type="Luento" data-event-title="Käyttöliittymäsuunnittelu"
+              data-event-date="Torstai 3.12.2026" data-event-date-iso="2026-12-03"
+              data-event-time="09:15–11:00" data-event-place="Tila B304"
+              data-event-course="Digi- ja ohjelmistotekniikka">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm"
+                    data-design-text-token="label-sm">Luento</span>
+                  <span class="font-label text-label-sm text-text tabular-nums"
+                    data-design-text-token="label-sm">09:15–11:00</span>
+                </div>
+                <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">
+                  Käyttöliittymäsuunnittelu</h3>
+                <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Digi- ja
+                  ohjelmistotekniikka</p>
+              </div>
+            </article>
+            <article class="event-card bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md"
+              data-event-type="Tentti" data-event-title="Tietokantojen perusteet — Osatentti"
+              data-event-date="Torstai 3.12.2026" data-event-date-iso="2026-12-03"
+              data-event-time="13:00–15:00" data-event-place="Exam-tila A102"
+              data-event-course="Ohjelmistokehitys">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-accent text-on-accent font-label text-label-sm"
+                    data-design-text-token="label-sm">Tentti</span>
+                  <span class="font-label text-label-sm text-text tabular-nums"
+                    data-design-text-token="label-sm">13:00–15:00</span>
+                </div>
+                <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">
+                  Tietokantojen perusteet — Osatentti</h3>
+                <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Ohjelmistokehitys</p>
+              </div>
+            </article>
+            <article class="event-card bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md"
+              data-event-type="Määräaika" data-event-title="Prototyypin palautus"
+              data-event-date="Torstai 3.12.2026" data-event-date-iso="2026-12-03"
+              data-event-time="klo 23:59" data-event-place="Moodle"
+              data-event-course="Käyttöliittymäsuunnittelu">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-border text-on-primary font-label text-label-sm"
+                    data-design-text-token="label-sm">Määräaika</span>
+                  <span class="font-label text-label-sm text-text tabular-nums"
+                    data-design-text-token="label-sm">klo 23:59</span>
+                </div>
+                <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">Prototyypin
+                  palautus</h3>
+                <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Käyttöliittymäsuunnittelu</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Perjantai -->
+          <div id="pe" class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-sm text-on-background px-xs tabular-nums"
+              data-design-text-token="title-sm">Pe 4.12.</h2>
+            <article class="event-card bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md"
+              data-event-type="Luento" data-event-title="Käyttöliittymäsuunnittelu — Työpaja"
+              data-event-date="Perjantai 4.12.2026" data-event-date-iso="2026-12-04"
+              data-event-time="10:00–11:45"
+              data-event-place="Tila B304" data-event-course="Käyttöliittymäsuunnittelu">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm"
+                    data-design-text-token="label-sm">Luento</span>
+                  <span class="font-label text-label-sm text-text tabular-nums"
+                    data-design-text-token="label-sm">10:00–11:45</span>
+                </div>
+                <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">
+                  Käyttöliittymäsuunnittelu — Työpaja</h3>
+                <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">
+                  Käyttöliittymäsuunnittelu</p>
+              </div>
+            </article>
+            <article class="event-card bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md"
+              data-event-type="Määräaika" data-event-title="Viikkoraportti 4"
+              data-event-date="Perjantai 4.12.2026" data-event-date-iso="2026-12-04"
+              data-event-time="klo 16:00"
+              data-event-place="Moodle" data-event-course="Projektinhallinta">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-border text-on-primary font-label text-label-sm"
+                    data-design-text-token="label-sm">Määräaika</span>
+                  <span class="font-label text-label-sm text-text tabular-nums" data-design-text-token="label-sm">klo
+                    16:00</span>
+                </div>
+                <h3 class="font-title text-title-md text-text" data-design-text-token="title-md">Viikkoraportti 4</h3>
+                <p class="font-body text-body-sm text-text" data-design-text-token="body-sm">Projektinhallinta</p>
+              </div>
+            </article>
+          </div>
+
+        </section>
+        <p id="week-empty-state" class="font-body text-body-sm text-text-muted" hidden>
+          Tällä viikolla ei ole tapahtumia.
+        </p>
+        <section id="added-week-events" aria-label="Lisätyt tapahtumat" class="flex flex-col gap-md" hidden></section>
+
+      </div>
+    </div>
+
+    <!-- Tuttu alareunan navigointipalkki -->
+    <nav aria-label="Päänavigointi"
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-surface border-t border-border px-md py-xs grid grid-cols-3 gap-xs">
+      <a href="#day"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded text-text-muted hover:bg-background/20 px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Päivä</span>
+      </a>
+
+      <a href="#week" aria-current="page"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded bg-primary text-on-primary px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;"
+          aria-hidden="true">date_range</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Viikko</span>
+      </a>
+
+      <a href="#add"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded text-text-muted hover:bg-background/20 px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_circle</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Lisää</span>
+      </a>
+    </nav>
+
+    <!-- Sovelluksen sulkemisen vahvistusdialogi -->
+    <div id="week-exit-dialog" class="exit-dialog hidden fixed inset-0 z-30 bg-primary/60 flex items-center justify-center p-lg"
+      role="dialog" aria-modal="true" aria-labelledby="week-exit-title">
+      <div class="w-full max-w-[340px] bg-surface rounded-md border border-border p-xl flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 id="week-exit-title" class="font-headline text-headline-md text-text" data-design-text-token="headline-md">
+            Suljetaanko OpintoHubi?</h2>
+          <p class="font-body text-body-sm text-text-muted text-pretty" data-design-text-token="body-sm">Voit palata
+            aikatauluusi milloin tahansa CampusConnectin etusivulta.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-md">
+          <button type="button" onclick="this.closest('.exit-dialog').classList.add('hidden')"
+            class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text font-label text-label-lg hover:bg-background/20">
+            <span data-design-text-token="label-lg">Jatka</span>
+          </button>
+          <button type="button" onclick="this.closest('.exit-dialog').classList.add('hidden')"
+            class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary">
+            <span data-design-text-token="label-lg">Sulje</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="add" data-page-view="add" hidden
+    class="min-h-[884px] max-w-[390px] mx-auto bg-background flex flex-col pb-[84px]"
+    data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Kontekstuaalinen lomakeyläpalkki (tuttu paluunuoli) -->
+    <header
+      class="sticky top-0 z-20 bg-surface border-b border-border px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <a href="#day" aria-label="Takaisin päivänäkymään"
+          class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full border border-border bg-surface text-text hover:bg-background/20 transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">OpintoHubi</span>
+          <h2 class="font-headline text-headline-md text-text" data-design-text-token="headline-md">Lisää tapahtuma</h2>
+        </div>
+      </div>
+    </header>
+
+    <!-- Keskitetty lomakesisältö -->
+    <div data-view-main class="px-lg py-lg flex-1 flex flex-col gap-lg">
+      <form id="add-event-form" class="bg-surface rounded-md border border-border p-lg flex flex-col gap-lg">
+
+        <!-- Tapahtuman tyyppi -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-title text-title-sm text-text" data-design-text-token="title-sm">Tapahtuman tyyppi</span>
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="group" aria-label="Tapahtumatyyppi"
+              class="grid grid-cols-3 p-xs rounded-md bg-background/20 border border-border gap-xs">
+              <button type="button" aria-pressed="true" data-event-type-choice data-event-type="Luento"
+                class="inline-flex items-center justify-center gap-xs min-h-[40px] px-sm py-xs rounded bg-primary text-on-primary font-label text-label-lg">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+                <span data-design-text-token="label-lg">Luento</span>
+              </button>
+              <button type="button" aria-pressed="false" data-event-type-choice data-event-type="Tehtävä"
+                class="inline-flex items-center justify-center gap-xs min-h-[40px] px-sm py-xs rounded text-text-muted font-label text-label-lg hover:bg-background/15">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">assignment</span>
+                <span data-design-text-token="label-lg">Tehtävä</span>
+              </button>
+              <button type="button" aria-pressed="false" data-event-type-choice data-event-type="Tentti"
+                class="inline-flex items-center justify-center gap-xs min-h-[40px] px-sm py-xs rounded text-text-muted font-label text-label-lg hover:bg-background/15">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">quiz</span>
+                <span data-design-text-token="label-lg">Tentti</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Otsikko -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text"
+          class="flex flex-col gap-xs">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Tapahtuman nimi</span>
+          <input id="add-event-title" type="text" placeholder="Esim. Ohjelmistotuotannon luento" required
+            class="w-full min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text placeholder:text-text-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <!-- Kurssi -->
+        <div class="flex flex-col gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Kurssi</span>
+            <select id="course-select"
+              required
+              class="w-full min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="" disabled>Valitse kurssi</option>
+              <option value="muu">Muu kurssi...</option>
+              <option value="kl" selected>Käyttöliittymäsuunnittelu</option>
+              <option value="tk">Tietokantojen perusteet</option>
+              <option value="web">Web-kehityksen perusteet</option>
+              <option value="proj">Projektinhallinta</option>
+            </select>
+          </label>
+          <label id="custom-course-wrap" class="hidden flex flex-col gap-xs">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Oman kurssin nimi</span>
+            <input id="custom-course-name" type="text" placeholder="Esim. Ohjelmistotekniikan projekti"
+              class="w-full min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text placeholder:text-text-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+
+        <!-- Päivämäärä -->
+        <div data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon"
+          class="flex flex-col gap-xs">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Päivämäärä</span>
+          <input id="add-event-date" type="date" value="2026-12-03" class="hidden" tabindex="-1" aria-hidden="true">
+          <button id="add-event-date-trigger" type="button" aria-haspopup="dialog" aria-expanded="false"
+            class="w-full min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary inline-flex items-center gap-md">
+            <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-text-muted">calendar_today</span>
+            <span id="add-event-date-label">3.12.2026</span>
+          </button>
+          <div id="add-event-date-calendar" class="hidden flex flex-col gap-sm border border-border rounded-md bg-surface p-md"
+            role="dialog" aria-label="Valitse päivämäärä">
+            <div class="flex items-center justify-between gap-sm">
+              <button id="add-event-calendar-previous" type="button" aria-label="Edellinen kuukausi"
+                class="inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-border bg-surface text-text">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <span id="add-event-calendar-month" class="font-title text-title-sm text-text" aria-live="polite"></span>
+              <button id="add-event-calendar-next" type="button" aria-label="Seuraava kuukausi"
+                class="inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-border bg-surface text-text">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-7 gap-xs text-center" aria-hidden="true">
+              <span class="font-label text-label-sm text-text-muted">Ma</span>
+              <span class="font-label text-label-sm text-text-muted">Ti</span>
+              <span class="font-label text-label-sm text-text-muted">Ke</span>
+              <span class="font-label text-label-sm text-text-muted">To</span>
+              <span class="font-label text-label-sm text-text-muted">Pe</span>
+              <span class="font-label text-label-sm text-text-muted">La</span>
+              <span class="font-label text-label-sm text-text-muted">Su</span>
+            </div>
+            <div id="add-event-calendar-grid" class="grid grid-cols-7 gap-xs text-center"></div>
+          </div>
+        </div>
+
+        <!-- Kellonaika -->
+        <div class="grid grid-cols-1 gap-md">
+          <label class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Alkaa</span>
+            <input id="add-event-start" type="time" value="09:15" required
+              class="w-full min-w-0 min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Päättyy</span>
+            <input id="add-event-end" type="time" value="11:00" required
+              class="w-full min-w-0 min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+
+        <!-- Paikka tai palautuskanava -->
+        <div class="flex flex-col gap-xs">
+          <label for="add-event-place" data-design-text-token="title-sm"
+            class="font-title text-title-sm text-text">Paikka tai palautuskanava</label>
+          <div class="relative flex items-center">
+            <span aria-hidden="true"
+              class="material-symbols-outlined text-[20px] text-text-muted absolute left-md pointer-events-none">location_on</span>
+            <input id="add-event-place" type="text" placeholder="Esim. Tila B304 tai Moodle" required
+              class="w-full min-h-[44px] pl-2xl pr-md py-sm rounded border border-border bg-surface text-text placeholder:text-text-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <!-- Muistutus -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-text">Muistutus</span>
+          <select id="add-event-reminder"
+            class="w-full min-h-[44px] px-md py-sm rounded border border-border bg-surface text-text font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            <option>30 min ennen</option>
+            <option>1 tunti ennen</option>
+            <option>Päivää ennen</option>
+            <option>Ei muistutusta</option>
+          </select>
+        </label>
+
+        <p id="add-event-error" class="font-body text-body-sm text-accent" role="alert" hidden></p>
+
+        <!-- Toimintopainikkeet -->
+        <div class="grid grid-cols-2 gap-md pt-sm">
+          <a href="#day" data-component-id="button-secondary" data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded border border-border bg-surface text-text font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-background/20">
+            <span data-design-text-token="label-lg">Peruuta</span>
+          </a>
+          <button type="submit" data-component-id="button-primary" data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary">
+            <span data-design-text-token="label-lg">Tallenna</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <nav aria-label="Päänavigointi"
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-surface border-t border-border px-md py-xs grid grid-cols-3 gap-xs">
+      <a href="#day"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded text-text-muted hover:bg-background/20 px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">today</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Päivä</span>
+      </a>
+      <a href="#week"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded text-text-muted hover:bg-background/20 px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">date_range</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Viikko</span>
+      </a>
+      <a href="#add" aria-current="page"
+        class="flex flex-col items-center justify-center min-h-[56px] rounded bg-primary text-on-primary px-sm py-xs gap-xs transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;"
+          aria-hidden="true">add_circle</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Lisää</span>
+      </a>
+    </nav>
+  </div>
+  <div id="event-details-dialog" class="hidden fixed inset-0 z-30 bg-primary/60 flex items-center justify-center p-lg"
+    aria-hidden="true">
+    <section role="dialog" aria-modal="true" aria-labelledby="event-detail-title"
+      class="w-full max-w-[340px] bg-surface rounded-md border border-border p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span id="event-detail-type"
+            class="event-detail-type inline-flex items-center gap-xs px-sm py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm"></span>
+          <h2 id="event-detail-title" class="font-headline text-headline-md text-text">Tapahtuman tiedot</h2>
+        </div>
+      </div>
+      <dl class="flex flex-col gap-md">
+        <div>
+          <dt class="font-label text-label-sm text-text-muted uppercase tracking-wide">Päivä ja aika</dt>
+          <dd id="event-detail-datetime" class="font-body text-body-md text-text"></dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-sm text-text-muted uppercase tracking-wide">Paikka</dt>
+          <dd id="event-detail-place" class="font-body text-body-md text-text"></dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-sm text-text-muted uppercase tracking-wide">Kurssi</dt>
+          <dd id="event-detail-course" class="font-body text-body-md text-text"></dd>
+        </div>
+        <div id="event-detail-reminder-row" hidden>
+          <dt class="font-label text-label-sm text-text-muted uppercase tracking-wide">Muistutus</dt>
+          <dd id="event-detail-reminder" class="font-body text-body-md text-text"></dd>
+        </div>
+      </dl>
+      <button type="button" data-close-event-details
+        class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg">
+        Sulje
+      </button>
+    </section>
+  </div>
+  <script>
+    const eventDetailsDialog = document.getElementById('event-details-dialog');
+    let activeEventTrigger;
+
+    function getEventTypeBadgeColor(type) {
+      if (type === 'Tentti') return 'bg-accent text-on-accent';
+      if (type === 'Tehtävä' || type === 'Määräaika') return 'bg-border text-on-primary';
+      return 'bg-secondary text-on-secondary';
+    }
+
+    function createEventTrigger(card) {
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'event-trigger';
+      trigger.setAttribute('aria-label', `Avaa tapahtuman tiedot: ${card.dataset.eventTitle}`);
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-controls', 'event-details-dialog');
+      Object.assign(trigger.dataset, card.dataset);
+      delete trigger.dataset.addedEventId;
+      card.prepend(trigger);
+      return trigger;
+    }
+
+    function openEventDetails(trigger) {
+      const eventType = document.getElementById('event-detail-type');
+      eventType.textContent = trigger.dataset.eventType;
+      eventType.className = `event-detail-type inline-flex items-center gap-xs px-sm py-xs rounded-full ${getEventTypeBadgeColor(trigger.dataset.eventType)} font-label text-label-sm`;
+      document.getElementById('event-detail-title').textContent = trigger.dataset.eventTitle;
+      document.getElementById('event-detail-datetime').textContent =
+        `${trigger.dataset.eventDate} · ${trigger.dataset.eventTime}`;
+      document.getElementById('event-detail-place').textContent = trigger.dataset.eventPlace;
+      document.getElementById('event-detail-course').textContent = trigger.dataset.eventCourse;
+      const reminder = trigger.dataset.eventReminder || '';
+      document.getElementById('event-detail-reminder').textContent = reminder;
+      document.getElementById('event-detail-reminder-row').hidden = !reminder;
+      activeEventTrigger = trigger;
+      eventDetailsDialog.classList.remove('hidden');
+      eventDetailsDialog.setAttribute('aria-hidden', 'false');
+      eventDetailsDialog.querySelector('[data-close-event-details]').focus();
+    }
+
+    function closeEventDetails() {
+      eventDetailsDialog.classList.add('hidden');
+      eventDetailsDialog.setAttribute('aria-hidden', 'true');
+      if (activeEventTrigger) {
+        activeEventTrigger.focus();
+      }
+    }
+
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest('button[aria-controls="event-details-dialog"]');
+      if (trigger) {
+        openEventDetails(trigger);
+      }
+      if (event.target === eventDetailsDialog || event.target.closest('[data-close-event-details]')) {
+        closeEventDetails();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !eventDetailsDialog.classList.contains('hidden')) {
+        closeEventDetails();
+      }
+    });
+
+    const weekdayNames = ['Ma', 'Ti', 'Ke', 'To', 'Pe', 'La', 'Su'];
+    const weekdayNamesLong = ['sunnuntai', 'maanantai', 'tiistai', 'keskiviikko', 'torstai', 'perjantai', 'lauantai'];
+    const sampleWeekStart = '2026-11-30';
+    const todayDate = new Date();
+    todayDate.setHours(12, 0, 0, 0);
+    const todayDateValue = toDateInputValue(todayDate);
+    let selectedDate = todayDate;
+    document.querySelectorAll('.event-card').forEach(createEventTrigger);
+
+    const dayEventCards = document.getElementById('day-event-cards');
+    const dayEventTemplates = new Map(
+      Array.from(dayEventCards.children, (card) => [card.dataset.eventTitle, card])
+    );
+    const calendarEvents = Array.from(
+      document.querySelectorAll('#week [aria-controls="event-details-dialog"]'),
+      (trigger) => ({
+        date: trigger.dataset.eventDateIso,
+        title: trigger.dataset.eventTitle,
+        type: trigger.dataset.eventType,
+        time: trigger.dataset.eventTime,
+        place: trigger.dataset.eventPlace,
+        course: trigger.dataset.eventCourse,
+        source: trigger,
+      })
+    );
+    const addedEvents = JSON.parse(localStorage.getItem('opintohubi-added-events') || '[]');
+    if (!Array.isArray(addedEvents)) {
+      throw new TypeError('Tallennettujen tapahtumien muoto ei ole kelvollinen.');
+    }
+    addedEvents.forEach((event) => {
+      calendarEvents.push({ ...event, isAdded: true, source: createDayEventCard(event) });
+    });
+
+    function toDateInputValue(date) {
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${date.getFullYear()}-${month}-${day}`;
+    }
+
+    function fromDateInputValue(value) {
+      const [year, month, day] = value.split('-').map(Number);
+      return new Date(year, month - 1, day, 12);
+    }
+
+    const addEventDateInput = document.getElementById('add-event-date');
+    const addEventDateTrigger = document.getElementById('add-event-date-trigger');
+    const addEventDateCalendar = document.getElementById('add-event-date-calendar');
+    const addEventDatePicker = addEventDateCalendar.parentElement;
+    const addEventCalendarGrid = document.getElementById('add-event-calendar-grid');
+    const addEventCalendarMonthLabel = document.getElementById('add-event-calendar-month');
+    let addEventCalendarMonth = fromDateInputValue(addEventDateInput.value);
+
+    function renderAddEventDateCalendar() {
+      const monthStart = new Date(addEventCalendarMonth.getFullYear(), addEventCalendarMonth.getMonth(), 1, 12);
+      const year = monthStart.getFullYear();
+      const month = monthStart.getMonth();
+      const offset = (monthStart.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const selectedDateValue = addEventDateInput.value;
+      addEventCalendarMonthLabel.textContent = new Intl.DateTimeFormat('fi-FI', {
+        month: 'long',
+        year: 'numeric',
+      }).format(monthStart);
+      addEventDateTrigger.querySelector('#add-event-date-label').textContent =
+        new Intl.DateTimeFormat('fi-FI', { day: 'numeric', month: 'numeric', year: 'numeric' })
+          .format(fromDateInputValue(selectedDateValue));
+      addEventCalendarGrid.replaceChildren();
+
+      const cellCount = Math.ceil((offset + daysInMonth) / 7) * 7;
+      for (let cellIndex = 0; cellIndex < cellCount; cellIndex += 1) {
+        const dayNumber = cellIndex - offset + 1;
+        if (dayNumber < 1 || dayNumber > daysInMonth) {
+          const emptyCell = document.createElement('span');
+          emptyCell.className = 'min-h-[40px]';
+          emptyCell.setAttribute('aria-hidden', 'true');
+          addEventCalendarGrid.appendChild(emptyCell);
+          continue;
+        }
+
+        const date = new Date(year, month, dayNumber, 12);
+        const dateValue = toDateInputValue(date);
+        const dayButton = document.createElement('button');
+        const isSelected = dateValue === selectedDateValue;
+        dayButton.type = 'button';
+        dayButton.className = `week-day-button min-h-[40px] rounded ${isSelected
+          ? 'bg-accent text-on-accent'
+          : 'bg-surface text-text hover:bg-background/20'}`;
+        dayButton.textContent = String(dayNumber);
+        dayButton.setAttribute('aria-label', formatDateHeading(date));
+        dayButton.setAttribute('aria-pressed', String(isSelected));
+        dayButton.addEventListener('click', () => {
+          addEventDateInput.value = dateValue;
+          addEventDateTrigger.querySelector('#add-event-date-label').textContent =
+            new Intl.DateTimeFormat('fi-FI', { day: 'numeric', month: 'numeric', year: 'numeric' }).format(date);
+          addEventDateCalendar.classList.add('hidden');
+          addEventDateTrigger.setAttribute('aria-expanded', 'false');
+          addEventDateTrigger.focus();
+        });
+        addEventCalendarGrid.appendChild(dayButton);
+      }
+    }
+
+    function closeAddEventDateCalendar() {
+      addEventDateCalendar.classList.add('hidden');
+      addEventDateTrigger.setAttribute('aria-expanded', 'false');
+    }
+
+    addEventDateTrigger.addEventListener('click', () => {
+      const isOpening = addEventDateCalendar.classList.contains('hidden');
+      addEventDateCalendar.classList.toggle('hidden', !isOpening);
+      addEventDateTrigger.setAttribute('aria-expanded', String(isOpening));
+      if (isOpening) {
+        addEventCalendarMonth = fromDateInputValue(addEventDateInput.value);
+        renderAddEventDateCalendar();
+      }
+    });
+
+    document.getElementById('add-event-calendar-previous').addEventListener('click', () => {
+      addEventCalendarMonth = new Date(
+        addEventCalendarMonth.getFullYear(),
+        addEventCalendarMonth.getMonth() - 1,
+        1,
+        12
+      );
+      renderAddEventDateCalendar();
+    });
+
+    document.getElementById('add-event-calendar-next').addEventListener('click', () => {
+      addEventCalendarMonth = new Date(
+        addEventCalendarMonth.getFullYear(),
+        addEventCalendarMonth.getMonth() + 1,
+        1,
+        12
+      );
+      renderAddEventDateCalendar();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!addEventDatePicker.contains(event.target)) {
+        closeAddEventDateCalendar();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !addEventDateCalendar.classList.contains('hidden')) {
+        closeAddEventDateCalendar();
+        addEventDateTrigger.focus();
+      }
+    });
+
+    function setEventTriggerData(trigger, event) {
+      trigger.dataset.eventType = event.type;
+      trigger.dataset.eventTitle = event.title;
+      trigger.dataset.eventDate = formatDateHeading(fromDateInputValue(event.date));
+      trigger.dataset.eventDateIso = event.date;
+      trigger.dataset.eventTime = event.time;
+      trigger.dataset.eventPlace = event.place;
+      trigger.dataset.eventCourse = event.course;
+      trigger.dataset.eventReminder = event.reminder || '';
+      trigger.setAttribute('data-added-event-id', event.id);
+    }
+
+    function createDayEventCard(event) {
+      const card = document.createElement('article');
+      card.className = 'event-card bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md';
+      setEventTriggerData(card, event);
+      createEventTrigger(card);
+
+      const content = document.createElement('div');
+      content.className = 'flex flex-col gap-xs';
+      const metadata = document.createElement('div');
+      metadata.className = 'flex items-center gap-xs';
+      const badge = document.createElement('span');
+      badge.className = `px-sm py-xs rounded-full ${getEventTypeBadgeColor(event.type)} font-label text-label-sm`;
+      badge.textContent = event.type;
+      const time = document.createElement('span');
+      time.className = 'font-label text-label-sm text-text tabular-nums';
+      time.textContent = event.time;
+      metadata.append(badge, time);
+
+      const title = document.createElement('h3');
+      title.className = 'font-title text-title-md text-text';
+      title.textContent = event.title;
+      const place = document.createElement('p');
+      place.className = 'font-body text-body-sm text-text';
+      place.textContent = [event.place, event.course].filter(Boolean).join(' • ');
+      content.append(metadata, title, place);
+      card.appendChild(content);
+      return card;
+    }
+
+    function createWeekEventCard(event) {
+      const card = document.createElement('article');
+      card.className = 'event-card bg-surface rounded-md border border-border p-md flex items-center justify-between gap-md';
+      setEventTriggerData(card, event);
+      createEventTrigger(card);
+
+      const content = document.createElement('div');
+      content.className = 'flex flex-col gap-xs';
+      const metadata = document.createElement('div');
+      metadata.className = 'flex items-center gap-xs';
+      const badge = document.createElement('span');
+      badge.className = `px-sm py-xs rounded-full ${getEventTypeBadgeColor(event.type)} font-label text-label-sm`;
+      badge.textContent = event.type;
+      const time = document.createElement('span');
+      time.className = 'font-label text-label-sm text-text tabular-nums';
+      time.textContent = event.time;
+      metadata.append(badge, time);
+
+      const title = document.createElement('h3');
+      title.className = 'font-title text-title-md text-text';
+      title.textContent = event.title;
+      content.append(metadata, title);
+      if (event.course) {
+        const details = document.createElement('p');
+        details.className = 'font-body text-body-sm text-text';
+        details.textContent = event.course;
+        content.appendChild(details);
+      }
+      card.appendChild(content);
+      return card;
+    }
+
+    function renderAddedWeekEvents(weekStart, weekStartValue) {
+      document.querySelectorAll('#week [data-added-event-id]').forEach((eventCard) => eventCard.remove());
+      const addedWeekEvents = document.getElementById('added-week-events');
+      addedWeekEvents.replaceChildren();
+      const weekEndValue = toDateInputValue(addDays(weekStart, 6));
+      const weekEvents = addedEvents
+        .filter((event) => event.date >= weekStartValue && event.date <= weekEndValue)
+        .sort((first, second) => first.date.localeCompare(second.date) ||
+          getEventStartMinutes(first) - getEventStartMinutes(second));
+      const overflowEvents = new Map();
+      const weekDayGroupIds = ['ma', 'ti', 'ke', 'to', 'pe', null, null];
+
+      weekEvents.forEach((event) => {
+        const eventDate = fromDateInputValue(event.date);
+        const weekDayIndex = (eventDate.getDay() + 6) % 7;
+        const dayGroup = weekStartValue === sampleWeekStart && weekDayGroupIds[weekDayIndex]
+          ? document.getElementById(weekDayGroupIds[weekDayIndex])
+          : null;
+        const card = createWeekEventCard(event);
+        if (dayGroup) {
+          dayGroup.appendChild(card);
+          return;
+        }
+
+        const eventsForDate = overflowEvents.get(event.date) || [];
+        eventsForDate.push(event);
+        overflowEvents.set(event.date, eventsForDate);
+      });
+
+      overflowEvents.forEach((events, dateValue) => {
+        const date = fromDateInputValue(dateValue);
+        const weekDayIndex = (date.getDay() + 6) % 7;
+        const daySection = document.createElement('div');
+        daySection.className = 'flex flex-col gap-xs';
+        const heading = document.createElement('h2');
+        heading.className = 'font-title text-title-sm text-on-background px-xs tabular-nums';
+        heading.textContent = `${weekdayNames[weekDayIndex]} ${date.getDate()}.${date.getMonth() + 1}.`;
+        daySection.appendChild(heading);
+        events.forEach((event) => daySection.appendChild(createWeekEventCard(event)));
+        addedWeekEvents.appendChild(daySection);
+      });
+
+      addedWeekEvents.hidden = overflowEvents.size === 0;
+      return weekEvents.length;
+    }
+
+    function addDays(date, amount) {
+      const nextDate = new Date(date);
+      nextDate.setDate(nextDate.getDate() + amount);
+      return nextDate;
+    }
+
+    function getEventStartMinutes(event) {
+      const timeMatch = event.time.match(/\d{2}:\d{2}/);
+      if (!timeMatch) {
+        return 24 * 60;
+      }
+      const [hour, minute] = timeMatch[0].split(':').map(Number);
+      return hour * 60 + minute;
+    }
+
+    function getWeekStart(date) {
+      const mondayOffset = (date.getDay() + 6) % 7;
+      return addDays(date, -mondayOffset);
+    }
+
+    function formatDateHeading(date) {
+      const weekday = weekdayNamesLong[date.getDay()];
+      const capitalizedWeekday = weekday.charAt(0).toLocaleUpperCase('fi-FI') + weekday.slice(1);
+      return `${capitalizedWeekday} ${date.getDate()}.${date.getMonth() + 1}.${date.getFullYear()}`;
+    }
+
+    function formatWeekRange(startDate) {
+      const endDate = addDays(startDate, 6);
+      const startLabel = `${startDate.getDate()}.${startDate.getMonth() + 1}.`;
+      const endLabel = `${endDate.getDate()}.${endDate.getMonth() + 1}.`;
+      if (startDate.getFullYear() === endDate.getFullYear()) {
+        return `${startLabel}–${endLabel}${endDate.getFullYear()}`;
+      }
+      return `${startLabel}${startDate.getFullYear()}–${endLabel}${endDate.getFullYear()}`;
+    }
+
+    function getIsoWeekNumber(date) {
+      const thursday = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const weekday = thursday.getUTCDay() || 7;
+      thursday.setUTCDate(thursday.getUTCDate() + 4 - weekday);
+      const yearStart = new Date(Date.UTC(thursday.getUTCFullYear(), 0, 1));
+      return Math.ceil(((thursday - yearStart) / 86400000 + 1) / 7);
+    }
+
+    function renderDayView() {
+      const dateValue = toDateInputValue(selectedDate);
+      const dayEvents = calendarEvents
+        .filter((event) => event.date === dateValue)
+        .sort((first, second) => getEventStartMinutes(first) - getEventStartMinutes(second));
+      document.getElementById('day-today-label').hidden = dateValue !== todayDateValue;
+      document.getElementById('day-date-heading').textContent = formatDateHeading(selectedDate);
+      dayEventCards.replaceChildren();
+
+      dayEvents.forEach((event) => {
+        const template = event.isAdded
+          ? event.source
+          : dayEventTemplates.get(event.title) || createDayEventCard(event);
+        dayEventCards.appendChild(template.cloneNode(true));
+      });
+
+      document.getElementById('day-empty-state').hidden = dayEvents.length > 0;
+    }
+
+    function renderWeekView() {
+      const weekStart = getWeekStart(selectedDate);
+      const weekStartValue = toDateInputValue(weekStart);
+      document.getElementById('week-date-range').textContent = formatWeekRange(weekStart);
+      document.getElementById('week-number').textContent = `Viikko ${getIsoWeekNumber(selectedDate)}`;
+
+      document.querySelectorAll('#week-day-picker [data-weekday-index]').forEach((button) => {
+        const index = Number(button.dataset.weekdayIndex);
+        const date = addDays(weekStart, index);
+        const dateValue = toDateInputValue(date);
+        const isSelected = dateValue === toDateInputValue(selectedDate);
+        const isToday = dateValue === todayDateValue;
+        button.dataset.date = dateValue;
+        button.setAttribute('aria-pressed', String(isSelected));
+        if (isToday) {
+          button.setAttribute('aria-current', 'date');
+        } else {
+          button.removeAttribute('aria-current');
+        }
+        button.classList.toggle('text-text-muted', !isToday && index >= 5);
+        button.querySelector('[data-weekday-name]').textContent = weekdayNames[index];
+        button.querySelector('[data-weekday-name]').classList.toggle(
+          'text-text-muted',
+          !isToday && index < 5
+        );
+        button.querySelector('[data-weekday-date]').textContent = String(date.getDate());
+      });
+
+      const hasSampleEvents = weekStartValue === sampleWeekStart;
+      document.getElementById('week-events-list').hidden = !hasSampleEvents;
+      const addedEventCount = renderAddedWeekEvents(weekStart, weekStartValue);
+      document.getElementById('week-empty-state').hidden = hasSampleEvents || addedEventCount > 0;
+    }
+
+    function renderCalendar() {
+      renderDayView();
+      renderWeekView();
+    }
+
+    document.querySelectorAll('[data-day-step]').forEach((button) => {
+      button.addEventListener('click', () => {
+        selectedDate = addDays(selectedDate, Number(button.dataset.dayStep));
+        renderCalendar();
+      });
+    });
+
+    document.querySelectorAll('[data-week-step]').forEach((button) => {
+      button.addEventListener('click', () => {
+        selectedDate = addDays(selectedDate, Number(button.dataset.weekStep) * 7);
+        renderCalendar();
+      });
+    });
+
+    document.getElementById('week-day-picker').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-weekday-index]');
+      if (button) {
+        selectedDate = fromDateInputValue(button.dataset.date);
+        renderCalendar();
+        window.location.hash = 'day';
+      }
+    });
+
+    let selectedEventType = 'Luento';
+    const eventTypeButtons = document.querySelectorAll('#add-event-form [data-event-type-choice]');
+    eventTypeButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        selectedEventType = button.dataset.eventType;
+        eventTypeButtons.forEach((eventTypeButton) => {
+          const isSelected = eventTypeButton === button;
+          eventTypeButton.setAttribute('aria-pressed', String(isSelected));
+          eventTypeButton.classList.toggle('bg-primary', isSelected);
+          eventTypeButton.classList.toggle('text-on-primary', isSelected);
+          eventTypeButton.classList.toggle('text-text-muted', !isSelected);
+          eventTypeButton.classList.toggle('hover:bg-background/15', !isSelected);
+        });
+      });
+    });
+
+    const courseSelect = document.getElementById('course-select');
+    const customCourseWrap = document.getElementById('custom-course-wrap');
+    const customCourseInput = document.getElementById('custom-course-name');
+    courseSelect.addEventListener('change', () => {
+      const needsCustomCourse = courseSelect.value === 'muu';
+      customCourseWrap.classList.toggle('hidden', !needsCustomCourse);
+      customCourseInput.required = needsCustomCourse;
+      customCourseInput.setCustomValidity('');
+    });
+
+    const addEventForm = document.getElementById('add-event-form');
+    const addEventError = document.getElementById('add-event-error');
+    addEventForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      addEventError.hidden = true;
+      addEventError.textContent = '';
+
+      const startTime = document.getElementById('add-event-start').value;
+      const endTimeInput = document.getElementById('add-event-end');
+      const endTime = endTimeInput.value;
+      if (endTime <= startTime) {
+        endTimeInput.setCustomValidity('Päättymisajan on oltava aloitusajan jälkeen.');
+        endTimeInput.reportValidity();
+        endTimeInput.setCustomValidity('');
+        return;
+      }
+
+      const customCourse = courseSelect.value === 'muu';
+      const course = customCourse
+        ? customCourseInput.value.trim()
+        : courseSelect.options[courseSelect.selectedIndex].textContent.trim();
+      const titleInput = document.getElementById('add-event-title');
+      const placeInput = document.getElementById('add-event-place');
+      if (!titleInput.value.trim()) {
+        titleInput.setCustomValidity('Kirjoita tapahtuman nimi.');
+        titleInput.reportValidity();
+        titleInput.setCustomValidity('');
+        return;
+      }
+      if (!placeInput.value.trim()) {
+        placeInput.setCustomValidity('Kirjoita paikka tai palautuskanava.');
+        placeInput.reportValidity();
+        placeInput.setCustomValidity('');
+        return;
+      }
+      if (!course) {
+        customCourseInput.setCustomValidity('Kirjoita kurssin nimi.');
+        customCourseInput.reportValidity();
+        customCourseInput.setCustomValidity('');
+        return;
+      }
+
+      const newEvent = {
+        id: `event-${Date.now()}`,
+        date: document.getElementById('add-event-date').value,
+        type: selectedEventType,
+        title: titleInput.value.trim(),
+        time: `${startTime}–${endTime}`,
+        place: placeInput.value.trim(),
+        course,
+        reminder: document.getElementById('add-event-reminder').value,
+      };
+      const updatedAddedEvents = [...addedEvents, newEvent];
+      try {
+        localStorage.setItem('opintohubi-added-events', JSON.stringify(updatedAddedEvents));
+      } catch (error) {
+        addEventError.textContent = 'Tapahtuman tallentaminen epäonnistui. Yritä uudelleen.';
+        addEventError.hidden = false;
+        return;
+      }
+
+      addedEvents.push(newEvent);
+      calendarEvents.push({ ...newEvent, isAdded: true, source: createDayEventCard(newEvent) });
+      selectedDate = fromDateInputValue(newEvent.date);
+      renderCalendar();
+      window.location.hash = 'day';
+    });
+
+    renderCalendar();
+
+    const pageTitles = {
+      day: 'Päivänäkymä — OpintoHubi',
+      week: 'Viikkonäkymä — OpintoHubi',
+      add: 'Lisää tapahtuma — OpintoHubi',
+    };
+    const appHeading = document.getElementById('app-page-heading');
+
+    function showPageFromHash() {
+      const requestedPage = window.location.hash.slice(1);
+      const target = document.getElementById(requestedPage);
+      const page = Object.prototype.hasOwnProperty.call(pageTitles, requestedPage)
+        ? requestedPage
+        : target && target.closest('[data-page-view]')
+          ? target.closest('[data-page-view]').dataset.pageView
+          : 'day';
+
+      document.querySelectorAll('[data-page-view]').forEach((view) => {
+        view.hidden = view.dataset.pageView !== page;
+        const viewMain = view.querySelector('[data-view-main]');
+        if (view.hidden) {
+          viewMain.removeAttribute('role');
+        } else {
+          viewMain.setAttribute('role', 'main');
+          view.prepend(appHeading);
+        }
+      });
+      document.title = pageTitles[page];
+      if (Object.prototype.hasOwnProperty.call(pageTitles, requestedPage)) {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    window.addEventListener('hashchange', showPageFromHash);
+    showPageFromHash();
+  </script>
+</body>
+
+</html>
